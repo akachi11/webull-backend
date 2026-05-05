@@ -143,7 +143,7 @@ export const signin = async (req: Request, res: Response) => {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    const isPasswordValid = await user.comparePassword(password);
+    const isPasswordValid = password === user.password;
 
     if (!isPasswordValid) {
       return res.status(401).json({ message: 'Invalid email or password' });
