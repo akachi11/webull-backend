@@ -1,273 +1,906 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Property Price Adjustment Notice</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+<p>&nbsp;</p>
+<style>
+  :root {
+    --navy: #0a1f44;
+    --navy-dark: #061430;
+    --navy-mid: #132d5e;
+    --navy-soft: #ebf0f8;
+    --navy-border: #c0cfdf;
+    --silver: #8a9bb0;
+    --muted: #6b7a90;
+    --charcoal: #1c2635;
+    --light-bg: #f4f6fa;
+    --red: #c41e3a;
+    --red-soft: #fbe9ec;
+    --red-border: #edb8c0;
+    --gold: #b8962e;
+    --gold-soft: #f7f1e3;
+    --gold-border: #dfc880;
+    --white: #ffffff;
+    --border: #dde3ed;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: linear-gradient(160deg, #0a1f44 0%, #1b3a6b 100%);
+    font-family: "DM Sans", sans-serif;
+    color: var(--charcoal);
+    padding: 40px 16px;
+    min-height: 100vh;
+  }
+  .email-wrapper {
+    max-width: 640px;
+    margin: 0 auto;
+  }
 
-      body {
-        background-color: #f0f0f0;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        color: #111;
-        padding: 30px 20px;
-      }
+  /* ── Header ── */
+  .header-bar {
+    background: var(--navy-dark);
+    border-radius: 18px 18px 0 0;
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-bar::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+  }
+  .header-bar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+  }
+  .airline-name {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    font-family: "Instrument Serif", serif;
+  }
+  .airline-sub {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-img {
+    height: 40px;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+  }
 
-      .page {
-        max-width: 680px;
-        margin: 0 auto;
-        background: #fff;
-        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.13);
-        position: relative;
-        overflow: hidden;
-      }
+  /* ── Reference strip ── */
+  .ref-strip {
+    background: #0d2852;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ref-strip span {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .ref-strip .ref {
+    color: #fff;
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+  .ref-strip .status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 200, 100, 0.1);
+    border: 1px solid rgba(0, 200, 100, 0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    color: #4cd992;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ref-strip .status-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #4cd992;
+    border-radius: 50%;
+  }
 
-      /* ── Watermark ── */
-      .watermark {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 55%;
-        opacity: 0.06;
-        pointer-events: none;
-        z-index: 0;
-      }
+  /* ── Card body ── */
+  .card-body {
+    background: var(--white);
+    padding: 0 40px;
+  }
 
-      /* ── Dark Header ── */
-      .header {
-        background-color: #0a2d6e;
-        padding: 32px 40px 20px;
-        text-align: center;
-      }
+  /* ── Route hero ── */
+  .route-hero {
+    padding: 36px 0 28px;
+    display: flex;
+    align-items: center;
+  }
+  .route-city {
+    flex: 1;
+  }
+  .route-city.right {
+    text-align: right;
+  }
+  .city-code {
+    font-size: 46px;
+    font-weight: 600;
+    letter-spacing: -3px;
+    color: var(--navy-dark);
+    line-height: 1;
+    font-family: "Instrument Serif", serif;
+  }
+  .city-full {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 5px;
+    letter-spacing: 0.3px;
+  }
+  .city-airport {
+    font-size: 11px;
+    color: #a0aebd;
+    margin-top: 2px;
+  }
 
-      .header img.logo {
-        width: 200px;
-        filter: brightness(0) invert(1);
-        display: block;
-        margin: 0 auto 14px;
-      }
+  .route-connector {
+    flex: 1;
+    text-align: center;
+    padding: 0 12px;
+  }
+  .connector-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+  }
+  .connector-line .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    background: white;
+    flex-shrink: 0;
+  }
+  .connector-line .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--navy), #1b5ebf, var(--navy));
+  }
+  .plane-icon {
+    flex-shrink: 0;
+  }
+  .flight-badge {
+    background: var(--navy-dark);
+    color: #fff;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 10px;
+    display: inline-block;
+    letter-spacing: 1.5px;
+  }
+  .intl-badge {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
 
-      .contact-bar {
-        border-top: 1px solid #c8a96e;
-        margin-top: 14px;
-        padding-top: 12px;
-        font-size: 11px;
-        color: #ccc;
-        letter-spacing: 0.3px;
-      }
+  /* ── Tear divider ── */
+  .tear-divider {
+    display: flex;
+    align-items: center;
+    margin: 0 -40px;
+  }
+  .tear-divider::before,
+  .tear-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--border) 0px,
+      var(--border) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+  .tear-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #0a1f44 0%, #1b3a6b 100%);
+    flex-shrink: 0;
+  }
 
-      .contact-bar span {
-        margin: 0 10px;
-      }
+  /* ── Times ── */
+  .times-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .time-block {
+    flex: 1;
+  }
+  .time-block .time {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--navy-dark);
+    letter-spacing: -1.5px;
+    line-height: 1;
+    font-family: "Instrument Serif", serif;
+  }
+  .time-block .time-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+  }
+  .time-block .date-str {
+    font-size: 12px;
+    color: #374151;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+  .time-block .terminal {
+    font-size: 11px;
+    color: var(--silver);
+    margin-top: 3px;
+  }
+  .duration-chip {
+    background: var(--navy-soft);
+    border: 1px solid var(--navy-border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .duration-chip .dur-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .duration-chip .dur-label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+  .duration-chip .stops {
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 3px;
+    font-weight: 500;
+  }
 
-      .contact-bar span:not(:last-child)::after {
-        content: "  |  ";
-        color: #c8a96e;
-        margin-left: 10px;
-      }
+  /* ── Info grid ── */
+  .info-section {
+    padding: 4px 0 24px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .info-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .info-item label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .info-item .value {
+    font-size: 14px;
+    color: var(--charcoal);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .info-item .value.mono {
+    font-family: "DM Mono", monospace;
+    font-size: 13px;
+    color: var(--navy);
+  }
 
-      /* ── Body ── */
-      .body {
-        padding: 44px 56px 52px;
-        position: relative;
-        z-index: 1;
-      }
+  /* ── Rules box ── */
+  .rules-box {
+    background: var(--light-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 4px;
+  }
+  .rules-box .rules-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .rules-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rule-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: #374151;
+    white-space: nowrap;
+  }
 
-      .letter-title {
-        font-size: 20px;
-        font-weight: bold;
-        color: #111;
-        margin-bottom: 24px;
-        text-align: center;
-      }
+  /* ── Passenger ── */
+  .section-head {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .passenger-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--light-bg);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .passenger-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--navy-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    flex-shrink: 0;
+    border: 1.5px solid var(--navy-border);
+  }
+  .passenger-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .passenger-phone {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .passenger-detail {
+    font-size: 11px;
+    color: var(--silver);
+    margin-top: 2px;
+  }
+  .etkt-badge {
+    margin-left: auto;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.5;
+  }
 
-      .date-line {
-        margin-bottom: 22px;
-        font-size: 13px;
-      }
+  /* ── Seat & extras ── */
+  .extras-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .extra-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  .extra-chip .ec-icon {
+    font-size: 18px;
+  }
+  .extra-chip .ec-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .extra-chip .ec-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
 
-      .date-line strong {
-        font-weight: bold;
-      }
+  /* ── Pricing ── */
+  .pricing-section {
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .price-row .amount {
+    color: #374151;
+    font-weight: 500;
+  }
+  .price-row.total {
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .price-row.total .amount {
+    color: var(--navy);
+    font-size: 17px;
+  }
 
-      p {
-        font-size: 13px;
-        line-height: 1.85;
-        color: #111;
-        margin-bottom: 16px;
-        text-align: justify;
-      }
+  .payment-box {
+    background: var(--navy-dark);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .payment-box::before {
+    content: "";
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+  }
+  .payment-box .pay-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .payment-box .pay-value {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+  }
+  .payment-box .pay-amount {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.5px;
+    font-family: "Instrument Serif", serif;
+  }
 
-      .option-block {
-        margin: 6px 0 6px 16px;
-      }
+  /* ── Coupon strip ── */
+  .coupon-strip {
+    margin: 0 -40px;
+    padding: 18px 40px;
+    background: var(--light-bg);
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .coupon-main {
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 600;
+    font-family: "DM Mono", monospace;
+    margin-bottom: 3px;
+  }
+  .coupon-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
 
-      .option-block p {
-        margin-bottom: 10px;
-      }
+  /* ── Footer ── */
+  .card-footer {
+    background: var(--navy-dark);
+    border-radius: 0 0 18px 18px;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.7;
+  }
+  .footer-meta strong {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
+  .status-badge {
+    background: linear-gradient(135deg, #1b5ebf, #0a3a9e);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
 
-      /* ── Signature ── */
-      .signature {
-        margin-top: 28px;
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .sig-name {
-        font-weight: bold;
-        margin-top: 40px;
-        font-size: 14px;
-      }
-
-      .sig-detail {
-        font-size: 12px;
-        color: #444;
-      }
-
-      /* ── Footer ── */
-      .footer {
-        border-top: 1px solid #ddd;
-        padding: 12px 56px;
-        font-size: 9.5px;
-        color: #888;
-        text-align: center;
-        line-height: 1.6;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="page">
-      <!-- Watermark -->
+  @media (max-width: 520px) {
+    .info-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .city-code {
+      font-size: 34px;
+    }
+    .header-bar,
+    .card-body,
+    .ref-strip {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .coupon-strip {
+      padding-left: 20px;
+      padding-right: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .card-footer {
+      padding: 16px 20px;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .tear-divider {
+      margin: 0 -20px;
+    }
+  }
+</style>
+<div class="email-wrapper">
+  <!-- Header -->
+  <div class="header-bar">
+    <div>
+      <div class="airline-sub" style="margin-bottom: 6px">
+        Electronic Ticket &middot; International
+      </div>
       <img
-        class="watermark"
-        src="https://assets.newamericanfunding.com/images/logos/logo-new-american-funding.svg"
-        alt=""
+        class="logo-img"
+        src="https://www.marketbeat.com/logos/united-airlines-holdings-inc-logo.png?v=20240122151420"
+        alt="United Airlines"
       />
-
-      <!-- Dark Header -->
-      <div class="header">
-        <img
-          class="logo"
-          src="https://assets.newamericanfunding.com/images/logos/logo-new-american-funding.svg"
-          alt="New American Funding"
-        />
-        <div class="contact-bar">
-          <span>14511 Myford Road, Suite 100, Tustin, CA 92780</span>
-          <span>www.newamericanfunding.com</span>
-          <span>(800) 450-2010</span>
+    </div>
+  </div>
+  <!-- Reference strip -->
+  <div class="ref-strip">
+    <span>Electronic Ticket</span> <span class="ref">BKR7XT</span>
+    <span class="status-dot">Confirmed</span>
+  </div>
+  <div class="card-body">
+    <!-- Route hero -->
+    <div class="route-hero">
+      <div class="route-city">
+        <div class="city-code">BNA</div>
+        <div class="city-full">Tennessee</div>
+        <div class="city-airport">Nashville International Airport</div>
+      </div>
+      <div class="route-connector">
+        <div class="connector-line">
+          <div class="dot">&nbsp;</div>
+          <div class="line">&nbsp;</div>
+          <div class="line">&nbsp;</div>
+          <div class="dot">&nbsp;</div>
+        </div>
+        <div style="text-align: center; margin-top: 10px">
+          <span class="flight-badge">UA 0247</span>
+        </div>
+        <div style="text-align: center">
+          <span class="intl-badge">International</span>
         </div>
       </div>
-
-      <!-- Body -->
-      <div class="body">
-        <div class="letter-title">
-          Property Purchase Price Adjustment Notice
-        </div>
-
-        <div class="date-line"><strong>Date:</strong> May 2, 2026</div>
-
-        <p>Dear Yuki Chiba,</p>
-
-        <p>We trust this correspondence finds you well.</p>
-
-        <p>
-          We write with reference to your ongoing transaction concerning the
-          property situated at
-          <strong
-            ><span
-              style="
-                filter: blur(3px);
-                user-select: none;
-                display: inline-block;
-              "
-              >24205 Ward St</span
-            >, Torrance, CA
-            <span
-              style="
-                filter: blur(3px);
-                user-select: none;
-                display: inline-block;
-              "
-              >90505</span
-            ></strong
-          >. Following a recent reassessment in line with prevailing market
-          conditions and valuation updates, there has been an upward adjustment
-          of the purchase price in the amount of <strong>$12,000</strong>, which
-          was not reflected at the time of your initial agreement.
-        </p>
-
-        <p>
-          In view of this development, we respectfully request your prompt
-          instruction on how you wish to proceed. Kindly note the available
-          options below:
-        </p>
-
-        <div class="option-block">
-          <p>
-            <strong>1. Completion of Purchase Under Revised Terms</strong><br />
-            Should you elect to proceed, you will be required to remit the
-            outstanding balance of <strong>$12,000</strong>. Upon confirmation
-            of payment, we shall immediately proceed with the completion process
-            and facilitate the execution of all requisite documentation.
-          </p>
-          <p>
-            <strong>2. Cancellation and Full Refund</strong><br />
-            Alternatively, should you decide not to continue under the revised
-            pricing structure, we are prepared to arrange a full reimbursement
-            of all funds remitted to date. This will constitute a formal
-            termination of the transaction, with no further liability on your
-            part.
-          </p>
-        </div>
-
-        <p>
-          We kindly request that you communicate your decision in writing within
-          <strong>5 business days</strong> from the date of this notice. In the
-          absence of a response within the stipulated timeframe, we reserve the
-          right to take such further steps as may be deemed necessary in
-          accordance with our contractual and legal obligations.
-        </p>
-
-        <p>
-          Should you require any clarification or wish to discuss this matter
-          further, please do not hesitate to contact us at
-          <strong>lcontti@newamericanfunding.com</strong> or call
-          <strong>(800) 450-2010</strong>.
-        </p>
-
-        <p>
-          We appreciate your prompt attention to this matter and look forward to
-          your response.
-        </p>
-
-        <div class="signature">
-          <p>Yours faithfully,</p>
-
-          <div class="sig-name">Patty Arvielo</div>
-          <div class="sig-detail">
-            Co-Founder &amp; CEO — New American Funding
-          </div>
-          <div class="sig-detail">
-            (800) 450-2010 | www.newamericanfunding.com
-          </div>
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="footer">
-        New American Funding, LLC | NMLS #6606 | 14511 Myford Road, Suite 100,
-        Tustin, CA 92780<br />
-        This communication is intended solely for the named recipient and
-        contains confidential information. © 2026 New American Funding. All
-        rights reserved.
+      <div class="route-city right">
+        <div class="city-code">BNE</div>
+        <div class="city-full">Brisbane</div>
+        <div class="city-airport">Brisbane Airport</div>
       </div>
     </div>
-  </body>
-</html>
+    <!-- Tear divider -->
+    <div class="tear-divider">
+      <div class="tear-circle">&nbsp;</div>
+      <div class="tear-circle">&nbsp;</div>
+    </div>
+    <!-- Times -->
+    <div class="times-row" style="margin-top: 24px">
+      <div class="time-block">
+        <div class="time">21:30</div>
+        <div class="time-label">Departure</div>
+        <div class="date-str">Thu, 23 Apr 2026</div>
+        <div class="terminal">Terminal 4 &middot; Gate B22</div>
+      </div>
+      <div class="duration-chip">
+        <div class="dur-val">22h 31m</div>
+        <div class="dur-label">Duration</div>
+        <div class="stops">1 stop</div>
+      </div>
+      <div class="time-block" style="text-align: right">
+        <div class="time">
+          09:45<sup style="font-size: 16px; color: var(--red)">+1</sup>
+        </div>
+        <div class="time-label">Arrival</div>
+        <div class="date-str">Fri, 24 Apr 2026</div>
+        <div class="terminal">Terminal 2 &middot; Local Time</div>
+      </div>
+    </div>
+    <!-- Flight details -->
+    <div class="info-section">
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Flight</label>
+          <div class="value mono">UA 0247 (Y)</div>
+        </div>
+        <div class="info-item">
+          <label>Cabin Class</label>
+          <div class="value">Economy Class</div>
+        </div>
+        <div class="info-item">
+          <label>Aircraft</label>
+          <div class="value">Boeing 777-300ER</div>
+        </div>
+      </div>
+      <div class="info-grid-2">
+        <div class="info-item">
+          <label>Booking Class</label>
+          <div class="value mono">V &ndash; Discounted</div>
+        </div>
+        <div class="info-item">
+          <label>Ticket Valid</label>
+          <div class="value">1 Year from Issue</div>
+        </div>
+      </div>
+      <!-- Seat & extras -->
+      <div class="extras-row" style="margin-bottom: 20px">
+        <div class="extra-chip">
+          <div class="ec-icon">💺</div>
+          <div>
+            <div class="ec-label">Seat</div>
+            <div class="ec-val">24A &middot; Window</div>
+          </div>
+        </div>
+        <div class="extra-chip">
+          <div class="ec-icon">🧳</div>
+          <div>
+            <div class="ec-label">Checked Bag</div>
+            <div class="ec-val">1 &times; 23kg Included</div>
+          </div>
+        </div>
+        <div class="extra-chip">
+          <div class="ec-icon">👜</div>
+          <div>
+            <div class="ec-label">Carry-On</div>
+            <div class="ec-val">1 &times; 10kg Included</div>
+          </div>
+        </div>
+      </div>
+      <!-- Flight rules -->
+      <div class="rules-box">
+        <div class="rules-title">Fare Rules &amp; Allowances</div>
+        <div class="rules-list">
+          <div class="rule-pill">⚠️ No-show fee applies</div>
+          <div class="rule-pill">🔁 Changeable (fee may apply)</div>
+          <div class="rule-pill">💰 Refundable &middot; 25% penalty</div>
+          <div class="rule-pill">🍽️ Meal service included</div>
+          <div class="rule-pill">🌐 Wi-Fi available onboard</div>
+          <div class="rule-pill">📅 All times local</div>
+        </div>
+      </div>
+    </div>
+    <!-- Tear divider -->
+    <div class="tear-divider">
+      <div class="tear-circle">&nbsp;</div>
+      <div class="tear-circle">&nbsp;</div>
+    </div>
+    <!-- Passenger -->
+    <div class="info-section" style="padding-bottom: 8px">
+      <div class="section-head">Passenger &amp; Contact</div>
+      <div class="passenger-row">
+        <div class="passenger-avatar">JM</div>
+        <div>
+          <div class="passenger-name">Mr James A. Mitchell</div>
+          <div class="passenger-phone">+1 (312) 555-0174</div>
+          <div class="passenger-detail">james.mitchell@email.com</div>
+        </div>
+        <div class="etkt-badge">ETKT001<br />0012847563/01</div>
+      </div>
+    </div>
+    <!-- Tear divider -->
+    <div class="tear-divider">
+      <div class="tear-circle">&nbsp;</div>
+      <div class="tear-circle">&nbsp;</div>
+    </div>
+    <!-- Pricing -->
+    <div class="pricing-section">
+      <div class="section-head">Fare Breakdown</div>
+      <div class="price-row">
+        <span>Base fare</span><span class="amount">USD 285.00</span>
+      </div>
+      <div class="price-row">
+        <span>US federal transportation tax (ZP)</span
+        ><span class="amount">USD 42.75</span>
+      </div>
+      <div class="price-row">
+        <span>Passenger facility charge (XF)</span
+        ><span class="amount">USD 18.00</span>
+      </div>
+      <div class="price-row">
+        <span>Sept 11 security fee (AY)</span
+        ><span class="amount">USD 5.60</span>
+      </div>
+      <div class="price-row">
+        <span>Fuel surcharge (YQ)</span><span class="amount">USD 180.00</span>
+      </div>
+      <div class="price-row">
+        <span>UK air passenger duty (GB)</span
+        ><span class="amount">USD 92.00</span>
+      </div>
+      <div class="price-row">
+        <span>Travel protection plan</span><span class="amount">USD 18.00</span>
+      </div>
+      <div class="price-row total">
+        <span>Total Charged</span> <span class="amount">USD 641.35</span>
+      </div>
+      <div class="payment-box">
+        <div>
+          <div class="pay-label">Payment method</div>
+          <div class="pay-value">
+            Visa Credit &middot; &middot;&middot;&middot;&middot;
+            &middot;&middot;&middot;&middot; &middot;&middot;&middot;&middot;
+            4821
+          </div>
+        </div>
+        <div style="text-align: right">
+          <div class="pay-label">Amount charged</div>
+          <div class="pay-amount">$641.35</div>
+        </div>
+      </div>
+    </div>
+    <!-- Coupon strip -->
+    <div class="coupon-strip">
+      <div>
+        <div class="coupon-main">
+          UA COUPON &middot; TH 23APR26 &middot; UA0247 &middot;
+          2130&ndash;0945+1
+        </div>
+        <div class="coupon-sub">
+          MR JAMES A. MITCHELL &mdash; Ref: BKR7XT &middot; Travel Protection
+          Included
+        </div>
+      </div>
+      <div style="text-align: right; flex-shrink: 0">
+        <div
+          style="
+            font-size: 10px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+          "
+        >
+          Issued via
+        </div>
+        <div
+          style="
+            font-size: 12px;
+            color: #0a1f44;
+            font-weight: 600;
+            margin-top: 2px;
+          "
+        >
+          UNITED &middot; WEB01
+        </div>
+        <div style="font-size: 10px; color: #9ca3af">
+          WEBSITE &middot; DESKTOP
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end card-body -->
+  <!-- Footer -->
+  <div class="card-footer">
+    <div class="footer-meta">
+      Issued <strong>17 Apr 2026</strong><br />Booking ref
+      <strong>BKR7XT</strong>
+    </div>
+    <div class="status-badge">Confirmed</div>
+    <div class="footer-meta" style="text-align: right">
+      <strong>united.com</strong><br />1-800-UNITED-1
+    </div>
+  </div>
+</div>

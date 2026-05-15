@@ -42,18 +42,18 @@ const stockCache: StockCache = {};
 const CACHE_DURATION: number = 60000; // 1 minute
 const LOGO_CACHE_DURATION: number = 86400000; // 24 hours
 
-// Popular stocks list (hardcoded)
+// Entertainment & Media popular stocks
 const POPULAR_STOCKS = [
-  { symbol: 'AAPL', name: 'Apple Inc.' },
-  { symbol: 'MSFT', name: 'Microsoft Corporation' },
-  { symbol: 'GOOGL', name: 'Alphabet Inc.' },
-  { symbol: 'AMZN', name: 'Amazon.com Inc.' },
-  { symbol: 'TSLA', name: 'Tesla Inc.' },
-  { symbol: 'META', name: 'Meta Platforms Inc.' },
-  { symbol: 'NVDA', name: 'NVIDIA Corporation' },
-  { symbol: 'JPM', name: 'JPMorgan Chase & Co.' },
-  { symbol: 'V', name: 'Visa Inc.' },
-  { symbol: 'WMT', name: 'Walmart Inc.' }
+  { symbol: 'WBD',   name: 'Warner Bros. Discovery Inc.' },
+  { symbol: 'NFLX',  name: 'Netflix Inc.' },
+  { symbol: 'DIS',   name: 'The Walt Disney Company' },
+  { symbol: 'PARA',  name: 'Paramount Global' },
+  { symbol: 'CMCSA', name: 'Comcast Corporation' },
+  { symbol: 'ROKU',  name: 'Roku Inc.' },
+  { symbol: 'SPOT',  name: 'Spotify Technology S.A.' },
+  { symbol: 'IMAX',  name: 'IMAX Corporation' },
+  { symbol: 'AMC',   name: 'AMC Networks Inc.' },
+  { symbol: 'WMG',   name: 'Warner Music Group Corp.' },
 ];
 
 /**
@@ -151,7 +151,7 @@ async function buildStock(symbol: string, name: string, quote: StockQuote): Prom
 
 /**
  * GET /api/stocks/popular
- * Get popular stocks with live prices
+ * Get popular entertainment stocks with live prices
  */
 export const getPopularStocks = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -353,8 +353,6 @@ export const getBatchQuotes = async (req: Request, res: Response): Promise<void>
   }
 };
 
-// backend/src/controllers/stockController.ts - Add to existing file
-
 /**
  * GET /api/stocks/details/:symbol
  * Get comprehensive stock details including company info
@@ -438,8 +436,6 @@ export const getStockDetails = async (req: Request, res: Response): Promise<void
   }
 };
 
-// backend/src/controllers/stockController.ts
-
 /**
  * GET /api/stocks/candles/:symbol
  * Get historical price data for charts using Alpha Vantage (free alternative)
@@ -451,8 +447,6 @@ export const getStockCandles = async (req: Request, res: Response): Promise<void
 
     const upperSymbol = (symbol as string).toUpperCase();
     
-    // Use Alpha Vantage for free historical data
-    // Get your free API key from: https://www.alphavantage.co/support/#api-key
     const ALPHA_VANTAGE_KEY = process.env.ALPHA_VANTAGE_API_KEY || 'demo';
     
     let interval = 'TIME_SERIES_DAILY';
@@ -487,7 +481,6 @@ export const getStockCandles = async (req: Request, res: Response): Promise<void
                        {};
 
     if (Object.keys(timeSeries).length === 0) {
-      // Fallback: return mock data based on current price
       const quote = await getStockQuote(upperSymbol);
       if (quote && quote.c > 0) {
         const mockData = generateMockChartData(quote.c, quote.pc);
@@ -554,7 +547,6 @@ function generateMockChartData(currentPrice: number, previousClose: number) {
     const timestamp = now - (i * dayInSeconds);
     times.push(timestamp);
     
-    // Generate realistic price movement
     const change = (Math.random() - 0.5) * volatility;
     const open = price;
     const close = i === 0 ? currentPrice : price + change;
